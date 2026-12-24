@@ -11,12 +11,23 @@ This file is in English, but the conversation may not be. Ask, explain and repor
 
 ## Ground rules
 
-- **One main skill per job.** The three main design skills contradict each other. impeccable, for example, says to avoid Instrument Sans, and design-taste-frontend ships it. A page that follows both satisfies neither.
-- **Who wins.** The user's words, then the draft they picked, then the project's own design system, then the main skill's defaults.
+- **impeccable is the floor under every job.** Three of its parts keep out the habits that give generated pages away. They set limits and never pick a direction, so they fit under any main skill. The next section says how to use them.
+- **One main skill sets the direction.** design-taste-frontend deals a layout from a library, impeccable grows one from a concept, and frontend-design starts from a short written plan. Mixing them gives a page with no direction at all.
+- **Who wins.** The user's words, then the draft they picked, then the project's own design system, then the floor, then the main skill's defaults.
 - **One approval.** The user approves the direction once, in step 3. The main skills have interviews and decision pages of their own. This approval replaces them, so nobody answers the same question twice.
-- **One check.** Run the main skill's own finishing check, fix what it finds, look once more and stop. A second skill reviewing the page mostly swaps one taste for another, so bring one in only when the user asks for a second opinion. Treat what it says as comments and fix them within the main skill's rules.
+- **One check.** Run the main skill's own finishing check and `detect` together, fix what they find, look once more and stop. A full review by a second skill mostly swaps one taste for another, so bring one in only when the user asks for a second opinion. Treat what it says as comments and fix them within the main skill's rules.
 
 Skill names here are bare. Load them as your skill list spells them, such as `anthropic-skills:impeccable`.
+
+## The floor
+
+impeccable's folder sits beside this skill's folder. When another skill leads the job, use these parts straight from there, because loading the whole skill would start its own process.
+
+1. **Before building,** read `../impeccable/reference/craft-floor.md`. It is one page.
+2. **Choose the headline typeface from the subject.** Models reach for the same few faces, and that is the quickest way to spot a generated page. On a website, keep the headline out of Inter, Roboto, Geist, DM Sans, Outfit, Plus Jakarta Sans, Instrument Sans, Space Grotesk, Syne, IBM Plex, Space Mono, Fraunces, Playfair Display, Cormorant, Lora, Crimson, Newsreader and DM Serif, unless the user or the brand asks for one. App screens and long reading pages can use a plain UI face.
+3. **After building,** run `sh ../impeccable/scripts/impeccable detect --json` on the HTML and CSS files. It catches things the other checks pass, such as an overused typeface or a cream page ground. It reads code and not the rendered page, so judge each finding. Two false alarms are common: `gradient-text` on design-taste-frontend's buttons, which is a hover effect, and `cramped-padding` on full-width sections.
+
+A small change skips the floor, and a design that stays on the canvas needs only the typeface rule. If impeccable isn't installed, keep the typeface rule and leave out the other two.
 
 ## 1. Decide what to deliver
 
@@ -46,7 +57,7 @@ If a main skill is missing, or its scripts fail twice, move to the next one down
 1. **Collect what exists.** Look for current code, brand colours, a logo, photos, copy or a Design System artifact, and use them before inventing anything.
 2. **Ask only what changes the design** and can't be found, with three questions at most in one message. Skip this when the request already answers them.
 3. **Load the main skill and plan its way.** No page code yet.
-   - design-taste-frontend: draw three openings with `style.mjs` and `--count 3 --sheet`. Describe the business to it in English even when the site is Korean. It matches English and German words only, and gives every Korean brief the same generic list.
+   - design-taste-frontend: draw three openings with `style.mjs` and `--count 3 --sheet`. Describe the business to it in English even when the site is Korean. It matches English and German words only, and gives every Korean brief the same generic list. It also deals the same four sans faces to every site (Figtree, Instrument Sans, Public Sans, Familjen Grotesk). Judge the layout with the dealt face, then choose the headline face by the typeface rule and refit its size.
    - impeccable: run its `context` script. If there is code but no DESIGN.md, follow its document playbook first so new screens match the old ones. For a new surface, write PRODUCT.md from the answers above and plan from its mode file that fits (mode-persuade, mode-operate or mode-read). Leave out `concept-seed`, the decision page and the image comps, because the drafts below do that job.
    - frontend-design: write its short plan of colours, type, layout and principles.
 4. **Put two or three drafts on the Design canvas.** Give them different colours, type and first-screen layouts, and add a few lines on the page's sections, its headline and its main button.
@@ -68,19 +79,23 @@ When the user wants code straight away, or there is no Design type, describe the
 The main skills are written for Latin text, so add these yourself.
 
 - Put `lang="ko"` on the page and set `:lang(ko) { word-break: keep-all; }`. Without it the browser breaks lines inside words, such as 처/음.
-- Load a typeface with Hangul. The fonts that ship with design-taste-frontend have none, so Korean text silently falls back to whatever the visitor's device has. Pretendard works on pages (`https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css`, family `Pretendard Variable`). The Design canvas loads Google Fonts only, so use Noto Sans KR there.
+- Load typefaces with Hangul. The fonts that ship with design-taste-frontend have none, so Korean text silently falls back to whatever the visitor's device has. For body text and app screens, use Pretendard on pages (`https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css`, family `Pretendard Variable`) and Noto Sans KR on the Design canvas, which loads Google Fonts only.
+- Give a website's headline its own Hangul face. Pretendard is built on Inter, and a headline in it or in Noto Sans KR looks like every other generated page. Google Fonts has faces with more character: Gowun Batang is bookish, Hahmlet is a sturdy modern myeongjo, Song Myung is traditional, Black Han Sans and Gasoek One are loud, Do Hyeon and Jua come from shop signs. Choose by the subject and not by this order. A myeongjo headline on a cream ground is a habit too.
+- Check every syllable of that headline. Most of these faces cover only about 2,350 to 2,800 of the 11,172 syllables, and a missing one drops to another font.
 - Give headings a line height of about 1.2 to 1.3 and body text 1.6 to 1.7. Hangul fills its square, so Latin settings look cramped.
-- The CSS that `style.mjs` generates (`opening.css`, `menu.css`, `font.css`) outranks a rule on `body`, so make the changes inside it. Add the Hangul family to each font stack, raise the heading line height from about 1, and turn `overflow-wrap: anywhere` into `break-word`. Left as it is, a squeezed Korean label stacks one syllable per line.
+- The CSS that `style.mjs` generates (`opening.css`, `menu.css`, `font.css`) outranks a rule on `body`, so make the changes inside it. Put the Hangul family first in each font stack, raise the heading line height from about 1, and turn `overflow-wrap: anywhere` into `break-word`. Left as it is, a squeezed Korean label stacks one syllable per line.
 - Break a headline at a phrase. In a `style.mjs` labels file, write the break as `\n` and set `"lang": "ko"`.
 - Show emphasis with weight, size or colour. Hangul has no capitals and no true italic.
 - Pick one speech level, 해요체 or 합니다체, and keep it on every label, error and button.
 
 ## 5. Check once and report
 
+Run `detect` on every finished page, together with the main skill's own check.
+
 | Main skill | Its check |
 |---|---|
 | design-taste-frontend | `look.mjs index.html --kind <kind> --full`, then open `overview.jpg` and `page.jpg` in `.taste-skill/look/`. Fix every FIX line and judge each REVIEW line |
-| impeccable | Its `detect --json` script on the changed files, and one round of screenshots at desktop and phone width. Its reviewer and documenter agents are for a full review the user asked for |
+| impeccable | One round of screenshots at desktop and phone width. Its reviewer and documenter agents are for a full review the user asked for |
 | frontend-design | Screenshots at desktop and phone width, judged against the plan |
 
 Look at the pictures yourself. A script can pass a page whose main button is hard to see. Try the page's main action once, with the keyboard too. For a published artifact, use artifact-emulator for the second look, because the real viewer shows widths and font loading that the script doesn't.
