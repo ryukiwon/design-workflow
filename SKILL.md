@@ -1,6 +1,6 @@
 ---
 name: design-workflow
-description: "Load first for any frontend design job (website, landing page, app screen, dashboard, UI, redesign): sets the order of Design canvas drafts, one main design skill, plan approval and checks."
+description: "Load first for any design job: building or redesigning a website, app or UI, design reviews, accessibility checks, UX copy, design systems, handoff. Says which design skill does it and in what order."
 ---
 
 # Frontend design workflow
@@ -25,7 +25,7 @@ impeccable's folder sits beside this skill's folder. When another skill leads th
 
 1. **Before building,** read `../impeccable/reference/craft-floor.md`. It is one page.
 2. **Choose the headline typeface from the subject.** Models reach for the same few faces, and that is the quickest way to spot a generated page. On a website, keep the headline out of Inter, Roboto, Geist, DM Sans, Outfit, Plus Jakarta Sans, Instrument Sans, Space Grotesk, Syne, IBM Plex, Space Mono, Fraunces, Playfair Display, Cormorant, Lora, Crimson, Newsreader and DM Serif, unless the user or the brand asks for one. App screens and long reading pages can use a plain UI face.
-3. **After building,** run `sh ../impeccable/scripts/impeccable detect --json` on the HTML and CSS files. It catches things the other checks pass, such as an overused typeface or a cream page ground. It reads code and not the rendered page, so judge each finding. Two false alarms are common: `gradient-text` on design-taste-frontend's buttons, which is a hover effect, and `cramped-padding` on full-width sections.
+3. **After building,** run `sh ../impeccable/scripts/impeccable detect --json` on the HTML and CSS files, and on the page's URL too if it is being served. It catches things the other checks pass, such as an overused typeface or a cream page ground. Only the file run checks typefaces. The URL run reads the rendered page, so believe it when the two disagree about contrast or spacing. One false alarm is common in the files: `gradient-text` on design-taste-frontend's buttons, which is a hover effect.
 
 A small change skips the floor, and a design that stays on the canvas needs only the typeface rule. If impeccable isn't installed, keep the typeface rule and leave out the other two.
 
@@ -39,6 +39,7 @@ A small change skips the floor, and a design that stays on the canvas needs only
 | A stand-alone dashboard or report of charts and numbers | The Data artifact type, with the dataviz skill |
 | Brand colours, type and component rules written down | The Design System artifact type |
 | A design inside a Figma file | The Figma connector's figma-use and figma-generate-design skills |
+| A review, an accessibility check, better wording, a component spec or user research | "Reviews, copy and specs" at the end of this file. No main skill, drafts or approval |
 
 ## 2. Pick the main skill
 
@@ -101,3 +102,21 @@ Run `detect` on every finished page, together with the main skill's own check.
 Look at the pictures yourself. A script can pass a page whose main button is hard to see. Try the page's main action once, with the keyboard too. For a published artifact, use artifact-emulator for the second look, because the real viewer shows widths and font loading that the script doesn't.
 
 Then report briefly: what was made and where it is, the main skill and the draft it followed, anything the check left open and why, and what the user still has to supply, such as photos, prices or an address.
+
+## Reviews, copy and specs
+
+These jobs look at a design or describe one, so there is no page to build and steps 2 to 5 don't apply. impeccable takes what it can measure in code or edit in place. The Design plugin takes what starts from Figma or a picture, and what impeccable has no playbook for.
+
+| The user wants | impeccable | Design plugin |
+|---|---|---|
+| A design review | `critique`, for a page, a URL or code | design-critique, for a Figma file, a screenshot or a mockup |
+| An accessibility check | `audit`, for a page or code | accessibility-review, for a Figma file or a picture |
+| Interface wording | `clarify`, to improve words already on a page | ux-copy, to offer choices for a new label or message |
+| A design system | `extract` or `document`, to pull tokens and components out of code | design-system, to document one component or check names across a system |
+| A spec for developers | None | design-handoff |
+| User research | None | user-research for the plan, research-synthesis for the results |
+
+- **Use one side for each job.** Running both gives the user two lists that disagree.
+- **Run `critique` in one pass.** It asks for two separate agents. Use them only when the user wants a deep review. Otherwise read the design first, run `detect` second, and say in one plain sentence that it was a single pass, in place of its DEGRADED banner. End with the few fixes that matter most and offer to make them, in place of its closing questions.
+- **Correct one rule in accessibility-review.** It lists a 44px touch target under AA, but that is an AAA rule. AA asks for 24px, from WCAG 2.2 on.
+- **If the Design plugin is off,** impeccable takes the first four rows. The last two need no skill.
